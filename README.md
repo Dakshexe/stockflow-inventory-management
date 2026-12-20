@@ -125,3 +125,7 @@ One location, INR and current unit costs. Single-process throttling, shared prox
 Nginx terminates HTTPS, serves the built React bundle and forwards /api/v1 to Express on the private network. The API waits for the migration container and stores records on a named PostgreSQL volume. The rehearsal script provisions a local administrator and writes disposable fixtures. A fresh browser warns about the self-signed localhost certificate. To stop the rehearsal and retain data run `docker compose --env-file .release/local.env -f compose.prod.yml down`. Full instructions and diagram are in [deployment](docs/DEPLOYMENT.md).
 
 Run individual checks with `npm run db:test`, `npm run test:frontend`, and `npm run test:browser` using locally installed Chromium. Apply formatting with `npm run format`.
+
+## License
+
+[MIT License](LICENSE) · Copyright (c) 2026 Dakshexe.
