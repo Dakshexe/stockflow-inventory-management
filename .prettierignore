@@ -1,0 +1,9 @@
+node_modules/
+backend/generated/
+dist/
+coverage/
+package-lock.json
+.env
+.env.*
+!.env.example
+.release/

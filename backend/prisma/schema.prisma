@@ -1,0 +1,133 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  VIEWER
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUSTMENT
+}
+
+model User {
+  id           String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String
+  email        String          @unique
+  passwordHash String
+  role         Role            @default(VIEWER)
+  active       Boolean         @default(true)
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+  movements    StockMovement[]
+  auditLogs    AuditLog[]
+  tokens       RefreshToken[]
+
+  @@index([role, active])
+}
+
+model Category {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String    @unique
+  description String
+  archivedAt  DateTime? @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+  products    Product[]
+}
+
+model Supplier {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String
+  email         String
+  contactPerson String
+  phone         String
+  address       String
+  archivedAt    DateTime? @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
+  products      Product[]
+
+  @@index([name])
+}
+
+model Product {
+  id           String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sku          String          @unique
+  name         String
+  description  String
+  categoryId   String          @db.Uuid
+  supplierId   String          @db.Uuid
+  category     Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  supplier     Supplier        @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  costPrice    Decimal         @db.Decimal(14, 2)
+  sellingPrice Decimal         @db.Decimal(14, 2)
+  quantity     Int             @default(0)
+  reorderLevel Int             @default(0)
+  archivedAt   DateTime?       @db.Timestamptz(3)
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+  movements    StockMovement[]
+
+  @@index([categoryId])
+  @@index([supplierId])
+  @@index([createdAt, id])
+}
+
+model StockMovement {
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  productId        String       @db.Uuid
+  actorId          String       @db.Uuid
+  product          Product      @relation(fields: [productId], references: [id], onDelete: Restrict)
+  actor            User         @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  type             MovementType
+  delta            Int
+  previousQuantity Int
+  updatedQuantity  Int
+  reason           String
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([productId, createdAt, id])
+  @@index([createdAt, id])
+  @@index([actorId])
+}
+
+model AuditLog {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId    String?  @db.Uuid
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  action     String
+  entityType String
+  entityId   String   @db.Uuid
+  metadata   Json?    @db.JsonB
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([createdAt, id])
+}
+
+model RefreshToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  digest    String    @unique
+  familyId  String    @db.Uuid
+  issuedAt  DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+
+  @@index([familyId])
+  @@index([expiresAt])
+  @@index([userId])
+}

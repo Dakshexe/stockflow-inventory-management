@@ -1,0 +1,48 @@
+{
+  "name": "stockflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "scripts": {
+    "dev:frontend": "npm run dev -w @stockflow/frontend",
+    "build": "npm run build -w @stockflow/frontend",
+    "test:frontend": "npm test -w @stockflow/frontend",
+    "test:browser": "node frontend/scripts/browser-smoke.js",
+    "start": "node backend/src/server.js",
+    "db:env": "node backend/scripts/local-env.js",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:generate": "npm run generate -w @stockflow/backend",
+    "db:validate": "npm run validate -w @stockflow/backend",
+    "db:migrate": "npm run migrate -w @stockflow/backend",
+    "db:status": "npm run status -w @stockflow/backend",
+    "db:seed": "npm run seed -w @stockflow/backend",
+    "db:studio": "npm run studio -w @stockflow/backend",
+    "db:test": "node backend/scripts/test-database.js",
+    "db:setup": "npm run db:env && node backend/scripts/check-local.js && npm run db:up && npm run db:generate && npm run db:migrate && npm run db:seed",
+    "lint": "eslint .",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "coverage:backend": "node backend/scripts/test-database.js --coverage",
+    "coverage:frontend": "npm test -w @stockflow/frontend -- --coverage",
+    "perf": "node backend/scripts/performance.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "prettier": "3.10.2"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
+  }
+}

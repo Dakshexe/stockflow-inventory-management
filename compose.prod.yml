@@ -1,0 +1,54 @@
+name: stockflow-release
+x-log: &log
+  driver: json-file
+  options: { max-size: 10m, max-file: '3' }
+x-db: &db
+  DATABASE_URL: postgresql://warehouse:${WAREHOUSE_PASSWORD:?required}@postgres:5432/warehouse
+  NODE_ENV: production
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    logging: *log
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: warehouse
+      POSTGRES_DB: warehouse
+      POSTGRES_PASSWORD: ${WAREHOUSE_PASSWORD:?required}
+    volumes: [warehouse-data:/var/lib/postgresql]
+    networks: [database]
+    healthcheck:
+      test: [CMD, pg_isready, -U, warehouse, -d, warehouse]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile, target: migrate }
+    environment: *db
+    networks: [database]
+    depends_on: { postgres: { condition: service_healthy } }
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile, target: runtime }
+    environment:
+      <<: *db
+      JWT_SECRET: ${RELEASE_JWT_KEY:?required}
+      APP_ORIGIN: ${RELEASE_ORIGIN:?required}
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *log
+    networks: [database, ingress]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    restart: unless-stopped
+    mem_limit: 128m
+    logging: *log
+    depends_on: { api: { condition: service_healthy } }
+    networks: [ingress]
+    ports: ['127.0.0.1:${RELEASE_PORT:-18443}:8443']
+    volumes: ['./.release/tls:/tls:ro']
+networks:
+  database: { internal: true }
+  ingress: {}
+volumes:
+  warehouse-data: {}

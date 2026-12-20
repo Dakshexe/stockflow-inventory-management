@@ -1,0 +1,44 @@
+name: Verify StockFlow
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '24', cache: npm }
+      - run: npm ci
+      - run: npm run db:env && npm run db:up
+      - run: npm run coverage:backend && npm run coverage:frontend
+      - run: npm run lint && npm run format:check && npm run build && npm audit
+      - run: CHROMIUM_PATH=$(command -v google-chrome) npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: |
+            backend/coverage
+            frontend/coverage
+          retention-days: 7
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '24' }
+      - run: node deploy/init-local.js
+      - run: docker compose --env-file .release/local.env -f compose.prod.yml config --quiet
+      - run: docker compose --env-file .release/local.env -f compose.prod.yml up --build --wait
+      - run: node deploy/rehearse.js
+      - run: node deploy/restore-check.js
