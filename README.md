@@ -1,5 +1,7 @@
 # StockFlow — Inventory Management System
 
+[![Verify StockFlow](https://github.com/Dakshexe/stockflow-inventory-management/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakshexe/stockflow-inventory-management/actions/workflows/ci.yml)
+
 **[Start here for interviews and source navigation](docs/START_HERE.md)**
 
 StockFlow is a JavaScript inventory application for a single stockroom. A manager can receive, issue and recount items while viewers inspect current balances and history. The interesting case is two people issuing the last unit. PostgreSQL orders those writes, and each successful change leaves a movement and an audit event. The local release runs over HTTPS.
@@ -89,7 +91,7 @@ npm.cmd run build
 npm.cmd audit
 ```
 
-Phase 10 rerun: 120 backend and 38 frontend tests passed. Backend line coverage was 91.44% and frontend line coverage was 69.20%. Hosted GitHub Actions execution and public deployment remain unverified. npm audit returned zero known advisories at this check. Local HTTPS readiness passed and development reconciliation returned zero discrepancies. Phase 9 previously built the Docker images, exercised HTTPS in Chromium and restored all seven tables with matching fingerprints. GitHub Actions is configured and has not run on GitHub. The application is local only.
+Phase 10 rerun: 120 backend and 38 frontend tests passed. Backend line coverage was 91.44% and frontend line coverage was 69.20%. See [hosted verification](https://github.com/Dakshexe/stockflow-inventory-management/actions/workflows/ci.yml) for the current run. npm audit returned zero known advisories at this check. Local HTTPS readiness passed and development reconciliation returned zero discrepancies. Phase 9 previously built the Docker images, exercised HTTPS in Chromium and restored all seven tables with matching fingerprints. GitHub Actions runs the verification and packaging jobs. The application is local only.
 
 One location, INR and current unit costs. Single-process throttling, shared proxy quota and a 5,000-row export cap. Retry intent is held in browser memory. Local measurements establish neither production capacity nor complete security or accessibility. No public hosting.
 

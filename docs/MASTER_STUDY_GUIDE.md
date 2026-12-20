@@ -1045,7 +1045,7 @@ CORS controls which browser origins can read responses. CSRF exploits ambient co
 
 ## Chapter 21. Testing
 
-Phase 10 rerun: 120 backend and 38 frontend tests passed. Backend line coverage was 91.44% and frontend line coverage was 69.20%. Hosted GitHub Actions execution and public deployment remain unverified. Statement, branch, function and line percentages respectively were 88.80 / 85.46 / 93.07 / 91.44 backend and 67.79 / 65.82 / 56.37 / 69.20 frontend. They count executed statements, paths, invoked functions and reached lines. Wrong assertions can still cover every line.
+Phase 10 rerun: 120 backend and 38 frontend tests passed. Backend line coverage was 91.44% and frontend line coverage was 69.20%. See [hosted verification](https://github.com/Dakshexe/stockflow-inventory-management/actions/workflows/ci.yml) for the current run. Statement, branch, function and line percentages respectively were 88.80 / 85.46 / 93.07 / 91.44 backend and 67.79 / 65.82 / 56.37 / 69.20 frontend. They count executed statements, paths, invoked functions and reached lines. Wrong assertions can still cover every line.
 
 A unit isolates one behavior. Fixtures establish known data and mocks substitute dependencies. Integration tests exercise real layers. Component tests interact with rendered controls. Browser journeys combine the stack. Regression cases preserve fixes. For a concurrent issue assert both HTTP outcomes and persisted movement count.
 
@@ -1157,7 +1157,7 @@ Development uses Vite and independently running Node. Release serves built files
 
 ## Chapter 24. CI and operations
 
-Git stores snapshots called commits. A branch names a line of work. GitHub can host a pull request for review. Continuous integration checks changes. Delivery keeps a release ready for approval. Continuous deployment would promote automatically. Here verification is configured only. No hosted run or publication. Read [.github/workflows/ci.yml](../.github/workflows/ci.yml) top to bottom.
+Git stores snapshots called commits. A branch names a line of work. GitHub can host a pull request for review. Continuous integration checks changes. Delivery keeps a release ready for approval. Continuous deployment would promote automatically. Here verification is configured only. Review the workflow run attached to the release commit. Read [.github/workflows/ci.yml](../.github/workflows/ci.yml) top to bottom.
 
 1. `name: Verify StockFlow` — Workflow label
 2. `on:` — Define triggers

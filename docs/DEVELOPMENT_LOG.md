@@ -118,3 +118,11 @@ Ran npm install for Express, Helmet, CORS, cookie parsing, express-rate-limit, j
 **Next gate.** Obtain Phase 2 approval, establish a reachable local PostgreSQL database, choose a compatible stable Prisma stack, create and verify migrations, and safely seed the opening balances and demo accounts.
 
 Phase 8 final gate: 38/38 frontend tests in 6.48 s. Frontend statement/branch/function/line coverage was 67.79/65.82/56.37/69.20%. Chromium passed all journeys and five axe scans after both fixes, with no unexpected console or page errors. Full and production-only npm audits returned zero reported advisories. ESLint, formatting and production build passed. Verification used the isolated service; the existing development API was kept running. Remaining work before deployment is recorded in DEPLOYMENT.md. Phase 9 awaits approval.
+
+## Portfolio release verification
+
+A clean copy installed 541 packages using npm ci. A separate Compose project on port 57432 applied the migration and seeded disposable records. Standalone Express and Vite used ports 57433 and 57434. Manager login succeeded, the dashboard API and frontend returned 200, and the Chromium smoke passed. Prisma validation, ESLint, Prettier, the production build and dependency audit passed. The coverage suites passed 120 backend and 38 frontend cases at 91.44% and 69.20% line coverage.
+
+Read-only checks on the original development database found 36 products, 414 units, INR 63,927.25 and 78 movements, with zero ledger discrepancies. The existing HTTPS stack returned ready. The disposable services were stopped.
+
+The repository started with zero commits. Reviewed 164 staged files, compared against local private configuration values and scanned for common token, key, path and artifact patterns. Selected eight synthetic screenshots for docs/screenshots. The release repository was created privately. See the workflow badge for hosted status by commit.

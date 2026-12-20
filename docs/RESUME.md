@@ -44,3 +44,5 @@ StockFlow manages one stockroom. A manager can receive, issue or recount a produ
 Consider two managers issuing the last unit. The first transaction locks the product, reads its balance and commits the new quantity, movement and audit entry together. The waiting transaction then reads zero and rejects the second issue. If the response to the first manager is lost, the client can resend the same intent with its original key and retrieve the committed movement. A separate reconciliation query checks the ledger against current balances.
 
 For a demonstration I trace that operation through the form, service and PostgreSQL integration test. I then show valuation at current unit cost and the local Docker deployment. I used Codex as a development aid and can identify the decisions and tests I personally reviewed.
+
+Repository: [StockFlow on GitHub](https://github.com/Dakshexe/stockflow-inventory-management).

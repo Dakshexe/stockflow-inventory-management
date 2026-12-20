@@ -37,4 +37,4 @@ Use the first three minutes, then sign back in as manager, choose a disposable z
 
 ## If the app is unavailable
 
-Use dashboard-desktop.png, products-desktop.png, reports.png and audit-logs.png from output/playwright in that order. Identify them as earlier isolated captures. Draw the lock sequence from chapter 14 and explain how to reproduce it.
+Use dashboard-desktop.png, products-desktop.png, reports.png and audit-logs.png from docs/screenshots in that order. Identify them as earlier isolated captures. Draw the lock sequence from chapter 14 and explain how to reproduce it.

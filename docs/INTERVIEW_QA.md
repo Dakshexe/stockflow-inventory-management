@@ -162,7 +162,7 @@ Cover the answer, speak for 30 seconds, then open the linked source tour. Questi
 
 74. **When should a release apply migrations?** Run reviewed migrations once in a release step with backups and compatibility checked before serving new traffic.
 
-75. **Which results can you defend?** Phase 10 rerun: 120 backend and 38 frontend tests passed. Backend line coverage was 91.44% and frontend line coverage was 69.20%. Hosted GitHub Actions execution and public deployment remain unverified.
+75. **Which results can you defend?** Phase 10 rerun: 120 backend and 38 frontend tests passed. Backend line coverage was 91.44% and frontend line coverage was 69.20%. See [hosted verification](https://github.com/Dakshexe/stockflow-inventory-management/actions/workflows/ci.yml) for the current run.
 
 ## Project overview
 
@@ -338,7 +338,7 @@ Cover the answer, speak for 30 seconds, then open the linked source tour. Questi
 
 140. **What does npm caching save?** Downloaded packages can be reused while npm ci reconstructs dependencies.
 
-141. **Did hosted verification succeed?** The workflow is configured and no hosted run has been verified.
+141. **Did hosted verification succeed?** Check the conclusion for the exact commit in [GitHub Actions](https://github.com/Dakshexe/stockflow-inventory-management/actions/workflows/ci.yml).
 
 ## System design
 
